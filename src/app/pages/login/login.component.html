@@ -1,0 +1,46 @@
+<div class="login-container">
+
+  <h2>Login</h2>
+
+  <form [formGroup]="loginForm"
+        (ngSubmit)="onSubmit()">
+
+    <input
+      type="email"
+      placeholder="Email"
+      formControlName="email"
+    />
+
+    <div *ngIf="loginForm.get('email')?.touched &&
+                loginForm.get('email')?.invalid">
+
+      <small *ngIf="loginForm.get('email')?.errors?.['required']">
+        Email is required
+      </small>
+
+      <small *ngIf="loginForm.get('email')?.errors?.['email']">
+        Invalid email format
+      </small>
+
+    </div>
+
+    <input
+      type="password"
+      placeholder="Password"
+      formControlName="password"
+    />
+
+    <div *ngIf="loginForm.get('password')?.touched &&
+                loginForm.get('password')?.invalid">
+
+      <small>Password is required</small>
+
+    </div>
+
+    <button type="submit">
+      Login
+    </button>
+
+  </form>
+
+</div>
